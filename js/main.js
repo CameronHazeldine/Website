@@ -69,9 +69,10 @@
     var current = 0;
     var lastFocus = null;
 
+    var albumItems = galleryItems;
     var show = function (index) {
-      current = (index + galleryItems.length) % galleryItems.length;
-      var item = galleryItems[current];
+      current = (index + albumItems.length) % albumItems.length;
+      var item = albumItems[current];
       boxImg.src = item.getAttribute("href");
       boxImg.alt = item.querySelector("img").alt;
       boxCaption.textContent = item.getAttribute("data-caption") || "";
@@ -82,11 +83,14 @@
       if (lastFocus) lastFocus.focus();
     };
 
-    galleryItems.forEach(function (item, index) {
+    galleryItems.forEach(function (item) {
       item.addEventListener("click", function (e) {
         e.preventDefault();
         lastFocus = item;
-        show(index);
+        // Browse only the photos in the same project folder
+        var gallery = item.closest(".gallery");
+        albumItems = gallery ? Array.prototype.slice.call(gallery.querySelectorAll(".gallery-item")) : galleryItems;
+        show(albumItems.indexOf(item));
         box.classList.add("is-open");
         document.body.style.overflow = "hidden";
         box.querySelector(".lb-close").focus();
