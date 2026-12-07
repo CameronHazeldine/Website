@@ -408,3 +408,7 @@ p { margin: 0 0 1em; }
 .social-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; color: #d0d0d0; font-weight: 600; }
 .social-link svg { width: 22px; height: 22px; color: var(--accent); }
 .site-footer .social-link:hover, .site-footer .social-link:hover svg { color: var(--accent); }
+.gallery-video { position: relative; margin: 0; overflow: hidden; border-radius: var(--radius); aspect-ratio: 3 / 4; background: #000; }
+.gallery-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gallery-video .gallery-caption { pointer-events: none; top: 0; bottom: auto; padding: 16px 18px 40px; background: linear-gradient(rgba(12,12,12,.85), transparent); transition: opacity .3s; }
+.gallery-video:focus-within .gallery-caption, .gallery-video:hover .gallery-caption { opacity: 0; }
