@@ -243,6 +243,7 @@ p { margin: 0 0 1em; }
 }
 .team-card span { color: var(--accent-dark); font-weight: 600; font-size: .92rem; display: block; margin-bottom: 10px; }
 .owner-photo { display: flex; justify-content: center; }
+.split .owner-photo img { aspect-ratio: 2 / 3; max-width: 440px; object-fit: cover; }
 .team-photo--lg { width: min(340px, 80vw); height: min(340px, 80vw); margin: 0; font-size: clamp(4rem, 10vw, 6rem); box-shadow: var(--shadow); }
 .owner-role { color: var(--accent-dark); font-weight: 700; margin-top: -0.4em; }
 
