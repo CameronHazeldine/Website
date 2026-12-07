@@ -111,7 +111,7 @@ p { margin: 0 0 1em; }
   position: relative;
   background:
     linear-gradient(115deg, rgba(18,18,18,.96) 0%, rgba(18,18,18,.85) 50%, rgba(18,18,18,.55) 100%),
-    url("../images/projects/raglan-deck-wide.jpg") center 60%/cover no-repeat;
+    url("../images/projects/raglan-seaside-cottage/raglan-deck-wide.jpg") center 60%/cover no-repeat;
   color: #e8e8e8;
   padding: 130px 0 140px;
 }
@@ -412,3 +412,56 @@ p { margin: 0 0 1em; }
 .gallery-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .gallery-video .gallery-caption { pointer-events: none; top: 0; bottom: auto; padding: 16px 18px 40px; background: linear-gradient(rgba(12,12,12,.85), transparent); transition: opacity .3s; }
 .gallery-video:focus-within .gallery-caption, .gallery-video:hover .gallery-caption { opacity: 0; }
+
+/* Project photo folders */
+.album { margin-top: 10px; }
+.album-folder {
+  list-style: none; cursor: pointer; position: relative;
+  display: flex; align-items: center; gap: 40px;
+  padding: 28px 32px; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 0 var(--radius) var(--radius) var(--radius); box-shadow: var(--shadow);
+  transition: border-color .2s, box-shadow .2s;
+}
+.album-folder::-webkit-details-marker { display: none; }
+.album-folder::before {
+  content: ""; position: absolute; left: -1px; top: -14px; width: 150px; height: 15px;
+  background: var(--bg); border: 1px solid var(--line); border-bottom: 0;
+  border-radius: var(--radius) 22px 0 0;
+}
+.section--soft .album-folder, .section--soft .album-folder::before { background: #fff; }
+.album-folder:hover, .album[open] .album-folder { border-color: var(--accent); }
+.album-folder:hover::before, .album[open] .album-folder::before { border-color: var(--accent); }
+.album-folder:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.album-stack { position: relative; flex: 0 0 210px; height: 150px; }
+.album-stack img {
+  position: absolute; top: 10px; left: 20px; width: 170px; height: 128px; object-fit: cover;
+  border-radius: 8px; border: 4px solid #fff; box-shadow: 0 6px 16px rgba(0,0,0,.18);
+  transition: transform .35s;
+}
+.album-stack img:nth-child(1) { transform: rotate(-8deg) translate(-14px, 4px); }
+.album-stack img:nth-child(2) { transform: rotate(5deg) translate(14px, 2px); }
+.album-folder:hover .album-stack img:nth-child(1) { transform: rotate(-12deg) translate(-26px, 6px); }
+.album-folder:hover .album-stack img:nth-child(2) { transform: rotate(9deg) translate(26px, 2px); }
+.album-info { display: flex; flex-direction: column; gap: 6px; }
+.album-label {
+  display: inline-flex; align-items: center; gap: 8px; color: var(--accent-dark);
+  font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+}
+.album-label svg { width: 18px; height: 18px; fill: var(--accent); }
+.album-title { font-family: var(--font-head); font-size: 1.35rem; color: var(--ink); }
+.album-count { color: var(--muted); }
+.album-toggle {
+  align-self: flex-start; margin-top: 8px; padding: 9px 18px; border-radius: 6px;
+  background: var(--charcoal); color: #fff; font-weight: 600; font-size: .9rem;
+}
+.album-folder:hover .album-toggle { background: var(--accent); color: var(--charcoal); }
+.album-toggle-close, .album[open] .album-toggle-open { display: none; }
+.album[open] .album-toggle-close { display: inline; }
+.album .gallery { margin-top: 28px; }
+.album[open] .gallery { animation: album-in .35s ease; }
+@keyframes album-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) {
+  .album-folder { flex-direction: column; align-items: flex-start; gap: 18px; padding: 24px 20px; }
+  .album-stack { flex-basis: auto; width: 210px; }
+}
+@media (prefers-reduced-motion: reduce) { .album-stack img, .album[open] .gallery { transition: none; animation: none; } }
